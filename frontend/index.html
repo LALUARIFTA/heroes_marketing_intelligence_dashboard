@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Template dashboard pemasaran HEROES. Pantau kampanye, konversi, prospek, dan audiens dengan data demo." />
+  <meta name="theme-color" content="#F4F5FA" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>HEROES — Marketing Intelligence Dashboard</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F4F5FA] text-[#0F172A] selection:bg-[#EEF2FF] selection:text-[#3730A3]">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR (NO LEFT SIDEBAR) ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E5E7F0] h-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+
+      <!-- Left: Brand Logo + Desktop Nav -->
+      <div class="flex items-center gap-8 lg:gap-10">
+        <!-- HEROES Brand Logo -->
+        <button onclick="navigateTo('overview')" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-8 h-8 rounded-lg bg-[#3730A3] flex items-center justify-center shadow-sm group-hover:bg-[#4F46E5] transition-colors">
+            <!-- Custom crisp geometric 8-ray starburst SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2V22M2 12H22M4.93 4.93L19.07 19.07M19.07 4.93L4.93 19.07" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.2" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <span class="text-[16px] font-bold tracking-[0.06em] text-[#0F172A] uppercase">HEROES</span>
+        </button>
+
+        <!-- Desktop 5 Horizontal Nav Tabs -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+          <button data-nav="overview" onclick="navigateTo('overview')" class="nav-tab active">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>Overview</span>
+          </button>
+          <button data-nav="campaigns" onclick="navigateTo('campaigns')" class="nav-tab">
+            <i data-lucide="megaphone" class="w-4 h-4"></i>
+            <span>Campaigns</span>
+          </button>
+          <button data-nav="analytics" onclick="navigateTo('analytics')" class="nav-tab">
+            <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+            <span>Analytics</span>
+          </button>
+          <button data-nav="leads" onclick="navigateTo('leads')" class="nav-tab">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Leads</span>
+          </button>
+          <button data-nav="audience" onclick="navigateTo('audience')" class="nav-tab">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>Audience</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right: Global Search, Notification Bell, User Profile, Mobile Hamburger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+
+        <!-- Compact Global Search -->
+        <div class="relative hidden sm:block">
+          <button onclick="openGlobalSearch()" data-tooltip="Cari cepat (Ctrl+K)" class="flex items-center gap-2 px-3 py-1.5 text-[13px] text-[#64748B] bg-[#F8FAFC] hover:bg-[#EEF2FF] hover:text-[#3730A3] border border-[#E5E7F0] rounded-lg transition-colors">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Search...</span>
+            <kbd class="hidden md:inline-block text-[10px] font-semibold px-1.5 py-0.5 bg-white border border-[#E5E7F0] rounded text-[#64748B]">⌘K</kbd>
+          </button>
+        </div>
+
+        <!-- Notification Bell Dropdown -->
+        <div class="relative" id="notifWrapper">
+          <button onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifikasi" class="relative p-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F4F5FA] transition-colors focus:outline-none">
+            <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+            <span id="notifDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F59E0B] ring-2 ring-white"></span>
+          </button>
+
+          <!-- Notification Panel -->
+          <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-[#E5E7F0] shadow-dropdown z-50 overflow-hidden animate-modal">
+            <div class="px-4 py-3 border-b border-[#E5E7F0] flex items-center justify-between bg-[#F8FAFC]">
+              <div class="flex items-center gap-2">
+                <span class="text-[13.5px] font-semibold text-[#0F172A]">Notifikasi</span>
+                <span id="notifUnreadBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309]">3 baru</span>
+              </div>
+              <button onclick="markAllNotificationsRead()" class="text-[12px] font-medium text-[#4F46E5] hover:text-[#3730A3] transition-colors">Tandai semua dibaca</button>
+            </div>
+            <div id="notifList" class="max-h-80 overflow-y-auto divide-y divide-[#F1F5F9]"></div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="hidden sm:block h-6 w-px bg-[#E5E7F0]"></div>
+
+        <!-- User Profile Dropdown -->
+        <div class="relative" id="profileWrapper">
+          <button onclick="toggleDropdown('profileDropdown')" class="flex items-center gap-2.5 p-1 pr-2 rounded-xl hover:bg-[#F4F5FA] transition-colors focus:outline-none">
+            <img
+              src="/images/profile.jpg"
+              alt="Daniel Mercer"
+              onerror="this.onerror=null;this.src=window.AVATAR_FALLBACK;"
+              class="w-8 h-8 rounded-full object-cover border border-[#E5E7F0]"
+            />
+            <div class="hidden md:block text-left leading-tight">
+              <div class="text-[13px] font-semibold text-[#0F172A]">Daniel Mercer</div>
+              <div class="text-[11px] text-[#64748B]">daniel.mercer@example.com</div>
+            </div>
+            <i data-lucide="chevron-down" class="hidden md:block w-3.5 h-3.5 text-[#64748B]"></i>
+          </button>
+
+          <!-- Profile Menu -->
+          <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl border border-[#E5E7F0] shadow-dropdown z-50 py-1.5 animate-modal">
+            <div class="px-4 py-2.5 border-b border-[#F1F5F9]">
+              <p class="text-[13px] font-semibold text-[#0F172A]">Daniel Mercer</p>
+              <p class="text-[11.5px] text-[#64748B]">Demo workspace · HEROES</p>
+            </div>
+            <button onclick="closeAllDropdowns(); navigateTo('overview'); showToast('Profil akun Daniel Mercer aktif', 'info')" class="w-full px-4 py-2 text-left text-[13px] text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] flex items-center gap-2.5">
+              <i data-lucide="user" class="w-4 h-4 text-[#64748B]"></i> Account Overview
+            </button>
+            <button onclick="closeAllDropdowns(); openWorkspaceSettings()" class="w-full px-4 py-2 text-left text-[13px] text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] flex items-center gap-2.5">
+              <i data-lucide="settings" class="w-4 h-4 text-[#64748B]"></i> Workspace Settings
+            </button>
+            <div class="my-1 border-t border-[#F1F5F9]"></div>
+            <button onclick="closeAllDropdowns(); confirmResetData()" class="w-full px-4 py-2 text-left text-[13px] text-[#4F46E5] hover:bg-[#EEF2FF] font-medium flex items-center gap-2.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data Default
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button onclick="openMobileDrawer()" class="lg:hidden p-2 rounded-lg text-[#475569] hover:bg-[#F4F5FA] hover:text-[#0F172A] focus:outline-none" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="appRoot" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <noscript>Aktifkan JavaScript untuk menggunakan dashboard interaktif ini.</noscript>
+  </main>
+
+  <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div onclick="closeMobileDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] animate-backdrop"></div>
+    <div class="fixed inset-y-0 right-0 w-72 bg-white shadow-2xl border-l border-[#E5E7F0] flex flex-col animate-drawer">
+      <div class="h-16 px-5 border-b border-[#E5E7F0] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-[#3730A3] flex items-center justify-center">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2V22M2 12H22M4.93 4.93L19.07 19.07M19.07 4.93L4.93 19.07" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#F59E0B"/></svg>
+          </div>
+          <span class="font-bold tracking-wider text-sm">HEROES</span>
+        </div>
+        <button onclick="closeMobileDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 flex flex-col gap-1.5 flex-1 overflow-y-auto">
+        <button data-mobile-nav="overview" onclick="navigateTo('overview'); closeMobileDrawer();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#475569] hover:bg-[#EEF2FF] hover:text-[#3730A3]">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> Overview
+        </button>
+        <button data-mobile-nav="campaigns" onclick="navigateTo('campaigns'); closeMobileDrawer();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#475569] hover:bg-[#EEF2FF] hover:text-[#3730A3]">
+          <i data-lucide="megaphone" class="w-4 h-4"></i> Campaigns
+        </button>
+        <button data-mobile-nav="analytics" onclick="navigateTo('analytics'); closeMobileDrawer();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#475569] hover:bg-[#EEF2FF] hover:text-[#3730A3]">
+          <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Analytics
+        </button>
+        <button data-mobile-nav="leads" onclick="navigateTo('leads'); closeMobileDrawer();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#475569] hover:bg-[#EEF2FF] hover:text-[#3730A3]">
+          <i data-lucide="users" class="w-4 h-4"></i> Leads
+        </button>
+        <button data-mobile-nav="audience" onclick="navigateTo('audience'); closeMobileDrawer();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#475569] hover:bg-[#EEF2FF] hover:text-[#3730A3]">
+          <i data-lucide="user-check" class="w-4 h-4"></i> Audience
+        </button>
+        <div class="my-3 border-t border-[#E5E7F0]"></div>
+        <button onclick="closeMobileDrawer(); openGlobalSearch();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#475569] hover:bg-[#F4F5FA]">
+          <i data-lucide="search" class="w-4 h-4"></i> Global Search
+        </button>
+        <button onclick="closeMobileDrawer(); confirmResetData();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#4F46E5] hover:bg-[#EEF2FF]">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data Default
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIVERSAL MODAL CONTAINER ==================== -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeModal()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] animate-backdrop"></div>
+    <div id="modalContent" class="relative w-full max-w-lg bg-white rounded-2xl border border-[#E5E7F0] shadow-2xl z-10 overflow-hidden animate-modal max-h-[90vh] flex flex-col"></div>
+  </div>
+
+  <!-- ==================== UNIVERSAL SLIDE-OVER DRAWER CONTAINER ==================== -->
+  <div id="drawerOverlay" class="hidden fixed inset-0 z-50">
+    <div onclick="closeDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] animate-backdrop"></div>
+    <div id="drawerContent" class="fixed inset-y-0 right-0 w-full max-w-md sm:max-w-lg bg-white shadow-2xl border-l border-[#E5E7F0] z-10 flex flex-col animate-drawer"></div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 sm:right-6 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full"></div>
+</body>
+</html>
