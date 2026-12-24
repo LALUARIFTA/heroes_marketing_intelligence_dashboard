@@ -18,7 +18,7 @@
       <!-- Left: Brand Logo + Desktop Nav -->
       <div class="flex items-center gap-8 lg:gap-10">
         <!-- HEROES Brand Logo -->
-        <button onclick="navigateTo('overview')" class="flex items-center gap-2.5 group focus:outline-none">
+        <button onclick="navigateTo('overview')" class="flex items-center gap-2.5 group">
           <div class="w-8 h-8 rounded-lg bg-[#3730A3] flex items-center justify-center shadow-sm group-hover:bg-[#4F46E5] transition-colors">
             <!-- Custom crisp geometric 8-ray starburst SVG -->
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,7 +30,7 @@
         </button>
 
         <!-- Desktop 5 Horizontal Nav Tabs -->
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+        <nav class="hidden xl:flex items-center gap-7" aria-label="Main Navigation">
           <button data-nav="overview" onclick="navigateTo('overview')" class="nav-tab active">
             <i data-lucide="layout-grid" class="w-4 h-4"></i>
             <span>Overview</span>
@@ -59,7 +59,7 @@
 
         <!-- Compact Global Search -->
         <div class="relative hidden sm:block">
-          <button onclick="openGlobalSearch()" data-tooltip="Cari cepat (Ctrl+K)" class="flex items-center gap-2 px-3 py-1.5 text-[13px] text-[#64748B] bg-[#F8FAFC] hover:bg-[#EEF2FF] hover:text-[#3730A3] border border-[#E5E7F0] rounded-lg transition-colors">
+          <button aria-label="Search" onclick="openGlobalSearch()" data-tooltip="Cari cepat (Ctrl+K)" class="flex items-center gap-2 px-3 py-1.5 text-[13px] text-[#64748B] bg-[#F8FAFC] hover:bg-[#EEF2FF] hover:text-[#3730A3] border border-[#E5E7F0] rounded-lg transition-colors">
             <i data-lucide="search" class="w-3.5 h-3.5"></i>
             <span class="hidden md:inline">Search...</span>
             <kbd class="hidden md:inline-block text-[10px] font-semibold px-1.5 py-0.5 bg-white border border-[#E5E7F0] rounded text-[#64748B]">⌘K</kbd>
@@ -67,14 +67,14 @@
         </div>
 
         <!-- Notification Bell Dropdown -->
-        <div class="relative" id="notifWrapper">
-          <button onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifikasi" class="relative p-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F4F5FA] transition-colors focus:outline-none">
+        <div class="sm:relative" id="notifWrapper">
+          <button onclick="toggleDropdown('notifDropdown')" aria-label="Notifikasi" data-tooltip="Notifikasi" class="relative p-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F4F5FA] transition-colors">
             <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
             <span id="notifDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F59E0B] ring-2 ring-white"></span>
           </button>
 
           <!-- Notification Panel -->
-          <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-[#E5E7F0] shadow-dropdown z-50 overflow-hidden animate-modal">
+          <div id="notifDropdown" class="hidden absolute inset-x-4 top-full sm:left-auto sm:right-0 mt-2 sm:w-96 bg-white rounded-2xl border border-[#E5E7F0] shadow-dropdown z-50 overflow-hidden animate-modal">
             <div class="px-4 py-3 border-b border-[#E5E7F0] flex items-center justify-between bg-[#F8FAFC]">
               <div class="flex items-center gap-2">
                 <span class="text-[13.5px] font-semibold text-[#0F172A]">Notifikasi</span>
@@ -91,7 +91,7 @@
 
         <!-- User Profile Dropdown -->
         <div class="relative" id="profileWrapper">
-          <button onclick="toggleDropdown('profileDropdown')" class="flex items-center gap-2.5 p-1 pr-2 rounded-xl hover:bg-[#F4F5FA] transition-colors focus:outline-none">
+          <button onclick="toggleDropdown('profileDropdown')" class="flex items-center gap-2.5 p-1 pr-2 rounded-xl hover:bg-[#F4F5FA] transition-colors">
             <img
               src="/images/profile.jpg"
               alt="Daniel Mercer"
@@ -125,7 +125,7 @@
         </div>
 
         <!-- Mobile Hamburger Button -->
-        <button onclick="openMobileDrawer()" class="lg:hidden p-2 rounded-lg text-[#475569] hover:bg-[#F4F5FA] hover:text-[#0F172A] focus:outline-none" aria-label="Menu">
+        <button onclick="openMobileDrawer()" class="xl:hidden p-2 rounded-lg text-[#475569] hover:bg-[#F4F5FA] hover:text-[#0F172A] focus-visible:ring-2" aria-label="Buka menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -138,7 +138,7 @@
   </main>
 
   <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
-  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 xl:hidden">
     <div onclick="closeMobileDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] animate-backdrop"></div>
     <div class="fixed inset-y-0 right-0 w-72 bg-white shadow-2xl border-l border-[#E5E7F0] flex flex-col animate-drawer">
       <div class="h-16 px-5 border-b border-[#E5E7F0] flex items-center justify-between">
@@ -148,7 +148,7 @@
           </div>
           <span class="font-bold tracking-wider text-sm">HEROES</span>
         </div>
-        <button onclick="closeMobileDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]">
+        <button aria-label="Tutup menu" onclick="closeMobileDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
