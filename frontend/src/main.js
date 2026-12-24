@@ -297,7 +297,7 @@ window.openGlobalSearch = function () {
     <div class="p-4 border-b border-[#E5E7F0] flex items-center gap-3">
       <i data-lucide="search" class="w-4 h-4 text-[#4F46E5]"></i>
       <input id="globalSearchInput" type="text" placeholder="Cari campaign, lead, atau segmen audience..." oninput="renderGlobalSearchResults(this.value)" class="flex-1 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none" autofocus />
-      <button onclick="closeModal()" class="p-1 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div id="globalSearchResults" class="p-3 max-h-80 overflow-y-auto space-y-1.5"></div>
   `, 'max-w-xl');
@@ -711,7 +711,7 @@ function renderOverviewPage(root) {
               <thead>
                 <tr class="border-y border-[#F1F5F9] bg-[#F8FAFC]/80 text-[11.5px] font-semibold text-[#64748B]">
                   <th class="py-2.5 pl-3 pr-2 w-9">
-                    <input type="checkbox" id="overviewSelectAll" onchange="toggleSelectAll('overviewCampaigns', this.checked)" class="rounded" />
+                    <input aria-label="Pilih semua kampanye di halaman ini" type="checkbox" id="overviewSelectAll" onchange="toggleSelectAll('overviewCampaigns', this.checked)" class="rounded" />
                   </th>
                   <th class="py-2.5 px-2 cursor-pointer hover:text-[#0F172A]" onclick="toggleSortColumn('overviewCampaigns', 'name')">Campaign ↕</th>
                   <th class="py-2.5 px-2 cursor-pointer hover:text-[#0F172A]" onclick="toggleSortColumn('overviewCampaigns', 'channel')">Channel ↕</th>
@@ -971,7 +971,7 @@ function renderCampaignTableFor(tableKey, tbodyId, paginationId, bannerId, selec
     tbody.innerHTML = pageItems.map((c) => `
       <tr class="hover:bg-[#F8FAFC] transition-colors group">
         <td class="py-3 pl-3 pr-2">
-          <input type="checkbox" ${cfg.selected.has(c.id) ? 'checked' : ''} onchange="toggleRowSelect('${tableKey}', '${c.id}', this.checked)" class="rounded" />
+          <input aria-label="Pilih kampanye ${escapeHtml(c.name)}" type="checkbox" ${cfg.selected.has(c.id) ? 'checked' : ''} onchange="toggleRowSelect('${tableKey}', '${c.id}', this.checked)" class="rounded" />
         </td>
         <td class="py-3 px-2">
           <div class="flex items-center gap-3 cursor-pointer" onclick="openCampaignDetail('${c.id}')">
@@ -998,9 +998,9 @@ function renderCampaignTableFor(tableKey, tbodyId, paginationId, bannerId, selec
         </td>
         <td class="py-3 pl-2 pr-3 text-right">
           <div class="inline-flex items-center gap-1">
-            <button onclick="openCampaignDetail('${c.id}')" data-tooltip="Lihat Detail" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
-            <button onclick="openCampaignFormModal('${c.id}')" data-tooltip="Edit" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-            <button onclick="confirmDeleteItem('campaign', '${c.id}', '${escapeHtml(c.name)}')" data-tooltip="Hapus" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <button aria-label="Lihat detail kampanye ${escapeHtml(c.name)}" onclick="openCampaignDetail('${c.id}')" data-tooltip="Lihat Detail" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
+            <button aria-label="Edit kampanye ${escapeHtml(c.name)}" onclick="openCampaignFormModal('${c.id}')" data-tooltip="Edit" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button aria-label="Hapus kampanye ${escapeHtml(c.name)}" onclick="confirmDeleteItem('campaign', '${c.id}', '${escapeHtml(c.name)}')" data-tooltip="Hapus" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </td>
       </tr>
@@ -1094,7 +1094,7 @@ function renderCampaignsPage(root) {
         <table class="w-full text-left border-collapse min-w-[680px]">
           <thead>
             <tr class="border-y border-[#F1F5F9] bg-[#F8FAFC]/80 text-[11.5px] font-semibold text-[#64748B]">
-              <th class="py-2.5 pl-3 pr-2 w-9"><input type="checkbox" id="campaignsSelectAll" onchange="toggleSelectAll('campaigns', this.checked)" /></th>
+              <th class="py-2.5 pl-3 pr-2 w-9"><input aria-label="Pilih semua kampanye di halaman ini" type="checkbox" id="campaignsSelectAll" onchange="toggleSelectAll('campaigns', this.checked)" /></th>
               <th class="py-2.5 px-2 cursor-pointer" onclick="toggleSortColumn('campaigns', 'name')">Campaign ↕</th>
               <th class="py-2.5 px-2 cursor-pointer" onclick="toggleSortColumn('campaigns', 'channel')">Channel ↕</th>
               <th class="py-2.5 px-2 cursor-pointer" onclick="toggleSortColumn('campaigns', 'budget')">Budget ↕</th>
@@ -1262,8 +1262,8 @@ window.renderAnalyticsTable = function () {
       <td class="py-3 px-2 font-semibold text-[#4F46E5]">${Number(e.roi).toFixed(1)}x</td>
       <td class="py-3 px-2">${getStatusBadge(e.status)}</td>
       <td class="py-3 px-3 text-right">
-        <button onclick="openAnalyticsEventModal('${e.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-        <button onclick="confirmDeleteItem('event', '${e.id}', '${escapeHtml(e.name)}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Edit acara ${escapeHtml(e.name)}" onclick="openAnalyticsEventModal('${e.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Hapus acara ${escapeHtml(e.name)}" onclick="confirmDeleteItem('event', '${e.id}', '${escapeHtml(e.name)}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
       </td>
     </tr>
   `).join('');
@@ -1363,8 +1363,8 @@ window.renderLeadsTable = function () {
       </td>
       <td class="py-3 px-3 text-right">
         <button onclick="openLeadDetail('${l.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
-        <button onclick="openLeadFormModal('${l.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-        <button onclick="confirmDeleteItem('lead', '${l.id}', '${escapeHtml(l.name)}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Edit prospek ${escapeHtml(l.name)}" onclick="openLeadFormModal('${l.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Hapus prospek ${escapeHtml(l.name)}" onclick="confirmDeleteItem('lead', '${l.id}', '${escapeHtml(l.name)}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
       </td>
     </tr>
   `).join('');
@@ -1434,8 +1434,8 @@ window.renderAudienceTable = function () {
       <td class="py-3 px-2 font-medium">${formatCurrency(a.ltv)}</td>
       <td class="py-3 px-2">${getStatusBadge(a.status)}</td>
       <td class="py-3 px-3 text-right">
-        <button onclick="openAudienceFormModal('${a.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-        <button onclick="confirmDeleteItem('audience', '${a.id}', '${escapeHtml(a.name)}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Edit audiens ${escapeHtml(a.name)}" onclick="openAudienceFormModal('${a.id}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Hapus audiens ${escapeHtml(a.name)}" onclick="confirmDeleteItem('audience', '${a.id}', '${escapeHtml(a.name)}')" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
       </td>
     </tr>
   `).join('');
@@ -1608,7 +1608,7 @@ window.openCampaignDetail = function (id) {
           <p class="text-[12px] text-[#64748B]">${escapeHtml(c.category)}</p>
         </div>
       </div>
-      <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button aria-label="Tutup panel detail" onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <div class="p-5 space-y-5 flex-1 overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -1637,7 +1637,7 @@ window.openCampaignFormModal = function (id = null) {
   openModal(`
     <div class="px-5 py-4 border-b border-[#E5E7F0] flex items-center justify-between">
       <h3 class="text-[16px] font-semibold text-[#0F172A]">${existing ? 'Edit Campaign' : 'Create New Campaign'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveCampaignForm(event, '${existing ? existing.id : ''}')" class="p-5 space-y-4 overflow-y-auto">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1773,7 +1773,7 @@ window.openLeadDetail = function (id) {
           <p class="text-[12px] text-[#64748B]">${escapeHtml(l.company)} · ${escapeHtml(l.email)}</p>
         </div>
       </div>
-      <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button aria-label="Tutup panel detail" onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <div class="p-5 space-y-4 flex-1 overflow-y-auto">
       <div class="grid grid-cols-2 gap-3">
@@ -1792,7 +1792,7 @@ window.openLeadFormModal = function (id = null) {
   openModal(`
     <div class="px-5 py-4 border-b border-[#E5E7F0] flex items-center justify-between">
       <h3 class="text-[16px] font-semibold text-[#0F172A]">${ex ? 'Edit Lead' : 'Add New Lead'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveLeadForm(event, '${ex ? ex.id : ''}')" class="p-5 space-y-3.5">
       <div class="grid grid-cols-2 gap-3">
@@ -1848,7 +1848,7 @@ window.openAudienceFormModal = function (id = null) {
   openModal(`
     <div class="px-5 py-4 border-b border-[#E5E7F0] flex items-center justify-between">
       <h3 class="text-[16px] font-semibold text-[#0F172A]">${ex ? 'Edit Segment' : 'New Audience Segment'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveAudienceForm(event, '${ex ? ex.id : ''}')" class="p-5 space-y-3.5">
       <div><label class="block text-[12px] font-semibold text-[#475569] mb-1">Segment Name *</label><input name="name" required value="${escapeHtml(ex?.name || '')}" class="w-full px-3 py-2 text-[13px] border border-[#E5E7F0] rounded-lg" /></div>
@@ -1895,7 +1895,7 @@ window.openAnalyticsEventModal = function (id = null) {
   openModal(`
     <div class="px-5 py-4 border-b border-[#E5E7F0] flex items-center justify-between">
       <h3 class="text-[16px] font-semibold text-[#0F172A]">${ex ? 'Edit Conversion Event' : 'Add Conversion Event'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveAnalyticsEvent(event, '${ex ? ex.id : ''}')" class="p-5 space-y-3.5">
       <div><label class="block text-[12px] font-semibold text-[#475569] mb-1">Event Name *</label><input name="name" required value="${escapeHtml(ex?.name || '')}" class="w-full px-3 py-2 text-[13px] border border-[#E5E7F0] rounded-lg" /></div>
@@ -1978,7 +1978,7 @@ window.openRecommendationDrawer = function () {
           <p class="text-[12px] text-[#475569]">HEROES Intelligence Engine</p>
         </div>
       </div>
-      <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button aria-label="Tutup panel detail" onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-white"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <div class="p-5 space-y-4 flex-1 overflow-y-auto">
       <div class="p-4 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE]">
@@ -2016,7 +2016,7 @@ window.openQuickToolDrawer = function (tool) {
     openDrawer(`
       <div class="p-5 border-b border-[#E5E7F0] flex items-center justify-between">
         <div><h3 class="text-[16px] font-semibold text-[#0F172A]">Content Manager</h3><p class="text-[12px] text-[#64748B]">Create and manage marketing assets</p></div>
-        <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup panel detail" onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-3 flex-1 overflow-y-auto">
         ${state.quickTools.content.map((c) => `
@@ -2035,7 +2035,7 @@ window.openQuickToolDrawer = function (tool) {
     openDrawer(`
       <div class="p-5 border-b border-[#E5E7F0] flex items-center justify-between">
         <div><h3 class="text-[16px] font-semibold text-[#0F172A]">Automations</h3><p class="text-[12px] text-[#64748B]">Toggle & manage automated workflows</p></div>
-        <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup panel detail" onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-3 flex-1 overflow-y-auto">
         ${state.quickTools.automations.map((a) => `
@@ -2050,7 +2050,7 @@ window.openQuickToolDrawer = function (tool) {
     openDrawer(`
       <div class="p-5 border-b border-[#E5E7F0] flex items-center justify-between">
         <div><h3 class="text-[16px] font-semibold text-[#0F172A]">Promotions</h3><p class="text-[12px] text-[#64748B]">Manage active promo codes & discounts</p></div>
-        <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup panel detail" onclick="closeDrawer()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-3 flex-1 overflow-y-auto">
         ${state.quickTools.promotions.map((p) => `
@@ -2116,7 +2116,7 @@ window.openWorkspaceSettings = function () {
   openModal(`
     <div class="px-5 py-4 border-b border-[#E5E7F0] flex items-center justify-between">
       <h3 class="text-[16px] font-semibold text-[#0F172A]">Workspace Settings</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F4F5FA]"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="p-5 space-y-4 text-[13px] text-[#475569]">
       <div class="flex items-center justify-between py-2 border-b border-[#F1F5F9]"><span>Brand Workspace</span><strong class="text-[#0F172A]">HEROES Intelligence</strong></div>
