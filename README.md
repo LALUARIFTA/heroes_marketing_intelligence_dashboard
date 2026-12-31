@@ -1,6 +1,6 @@
 # HEROES — Marketing Intelligence Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template frontend untuk memantau pendapatan, performa kampanye, prospek, dan segmen audiens. Demo berjalan langsung di browser tanpa login, backend, atau API key.
 
